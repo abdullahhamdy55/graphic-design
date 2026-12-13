@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خدمات جرافيك ديزاين</title>
+<meta name="claude:search" content="صفحة عربية لخدمة جرافيك ديزاين فيها أزرار تواصل على واتساب وإنستجرام والدفع بأورانج كاش. A graphic design services contact page.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--fg:#17134a;--card:#fff;--pop:#4b2be0;--line:#17134a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141136;--fg:#eef0ff;--card:#221d55;--pop:#b7a8ff;--line:#b7a8ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141136;--fg:#eef0ff;--card:#221d55;--pop:#b7a8ff;--line:#b7a8ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;line-height:1.7}
+main{max-width:640px;margin:auto;padding:40px 20px}
+h1{font-size:clamp(2.6rem,13vw,4.6rem);line-height:1.25;margin:0;font-weight:900;color:var(--pop)}
+h2{margin:40px 0 14px;font-size:1.4rem}
+.btn{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:12px;padding:14px 16px;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:14px;font:700 1.05rem Cairo,Tahoma,sans-serif;text-decoration:none;text-align:start;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.btn svg{width:44px;height:44px;flex:none;border-radius:11px}
+small{display:block;font-weight:400}
+bdi{user-select:all}
+</style>
+</head>
+<body>
+<main>
+<h1>جرافيك ديزاين</h1>
+<p>بصمملك بوستات وإعلانات وشغل يليق بمشروعك. ابعتلي فكرتك على الواتساب.</p>
+
+<h2>تواصل وادفع</h2>
+<a class="btn" href="https://wa.me/201022391013" target="_blank" rel="noopener">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#1faa53"/><path d="M22 9a13 13 0 0 0-11 20l-2 7 7-2a13 13 0 1 0 6-25z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M17 16l3 0 2 5-2 2c2 3 3 4 6 6l2-2 4 2c0 3-3 4-5 3-6-1-11-7-12-11 0-3 1-4 2-5z" fill="#fff"/></svg>
+<span>واتساب<small><bdi dir="ltr">01022391013</bdi></small></span></a>
+
+<a class="btn" href="https://www.instagram.com/7am_o_0" target="_blank" rel="noopener">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#c42d7c"/><g fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="10" width="24" height="24" rx="7"/><circle cx="22" cy="22" r="6"/></g><circle cx="29" cy="15" r="2" fill="#fff"/></svg>
+<span>إنستجرام<small><bdi dir="ltr">@7am_o_0</bdi></small></span></a>
+
+<button class="btn" id="cash" type="button">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#ff7900"/><g fill="none" stroke="#000" stroke-width="3"><rect x="9" y="13" width="26" height="19" rx="3"/><path d="M35 19h-9v7h9"/></g></svg>
+<span>أورانج كاش<small><bdi dir="ltr">01221084877</bdi></small><small id="msg" role="status">دوس لنسخ الرقم</small></span></button>
+</main>
+<script>
+document.getElementById('cash').onclick=async()=>{
+  const m=document.getElementById('msg');
+  try{await navigator.clipboard.writeText('01221084877');m.textContent='اتنسخ الرقم ✓';}
+  catch(e){m.textContent='اضغط مطولًا على الرقم وانسخه';}
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة ليكي ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Cairo',sans-serif;
+    height:100vh; overflow:hidden;
+    background:linear-gradient(135deg,#1a0b2e 0%,#4a1942 50%,#90345f 100%);
+    display:flex; align-items:center; justify-content:center;
+}
+
+/* ===== شاشة كلمة السر ===== */
+#gate {
+    position:absolute; inset:0; z-index:10;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+    background:linear-gradient(135deg,#1a0b2e 0%,#4a1942 50%,#90345f 100%);
+    transition:opacity 1.2s ease, visibility 1.2s;
+}
+#gate.hidden { opacity:0; visibility:hidden; }
+#gate h2 { color:#ffb7d5; font-weight:700; font-size:1.4rem; letter-spacing:1px; text-align:center; padding:0 15px; }
+.lock { font-size:4rem; animation:swing 2.5s ease-in-out infinite; filter:drop-shadow(0 0 20px #ff6b9d); }
+@keyframes swing { 0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} }
+.pass-box { display:flex; gap:10px; align-items:center; }
+#passInput {
+    padding:14px 20px; border-radius:50px; border:2px solid #ff6b9d;
+    background:rgba(255,255,255,.08); color:#fff; font-family:'Cairo'; font-size:1.1rem;
+    text-align:center; outline:none; width:210px; transition:.3s;
+}
+#passInput::placeholder { color:#ffb7d5aa; }
+#passInput:focus { box-shadow:0 0 25px #ff6b9daa; background:rgba(255,255,255,.14); }
+#enterBtn {
+    padding:14px 28px; border-radius:50px; border:none; cursor:pointer;
+    background:linear-gradient(90deg,#ff6b9d,#ff9e7d); color:#fff;
+    font-family:'Cairo'; font-weight:700; font-size:1.1rem; transition:.3s;
+}
+#enterBtn:hover { transform:scale(1.08); box-shadow:0 0 30px #ff6b9dcc; }
+#showBtn {
+    background:none; border:none; font-size:1.4rem; cursor:pointer; padding:5px;
+}
+#err { color:#ff8f8f; font-size:.95rem; min-height:24px; text-align:center; }
+.shake { animation:shake .5s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-10px)} 40%,80%{transform:translateX(10px)} }
+
+/* ===== الرسالة ===== */
+#msg {
+    position:relative; z-index:5; text-align:center; padding:20px;
+    opacity:0; transform:scale(.8); transition:opacity 1.5s ease .5s, transform 1.5s ease .5s;
+}
+#msg.show { opacity:1; transform:scale(1); }
+.big-heart { font-size:4.5rem; animation:beat 1.2s ease-in-out infinite; display:inline-block; }
+@keyframes beat { 0%,100%{transform:scale(1)} 25%{transform:scale(1.2)} 40%{transform:scale(1)} 55%{transform:scale(1.15)} }
+#title {
+    font-family:'Amiri',serif; font-size:clamp(2.2rem,7vw,4.2rem); font-weight:700;
+    background:linear-gradient(90deg,#ffd6e8,#ff8fb5,#ffd6e8);
+    background-size:200%; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 3s linear infinite; margin:15px 0;
+}
+@keyframes shine { to{background-position:200%} }
+#sub { color:#ffc7dd; font-size:clamp(1.1rem,3vw,1.5rem); font-weight:400; }
+.cat { font-size:3rem; display:inline-block; animation:floaty 3s ease-in-out infinite; }
+@keyframes floaty { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-15px) rotate(5deg)} }
+
+/* ===== القلوب المتحركة ===== */
+.heart {
+    position:fixed; bottom:-40px; pointer-events:none; z-index:1;
+    animation:rise linear forwards; opacity:.85;
+}
+@keyframes rise {
+    0% { transform:translateY(0) rotate(0deg); opacity:.9; }
+    100% { transform:translateY(-115vh) rotate(360deg); opacity:0; }
+}
+.sparkle { position:fixed; pointer-events:none; z-index:1; animation:rise linear forwards; }
+</style>
+</head>
+<body>
+
+<!-- شاشة كلمة السر -->
+<div id="gate">
+    <div class="lock">🔒</div>
+    <h2>دي رسالة سرية.. اكتبي كلمة السر يا قلبي ❤️</h2>
+    <div class="pass-box">
+        <input type="password" id="passInput" placeholder="اكتبي كلمة السر هنا..." autocomplete="off">
+        <button id="showBtn" onclick="toggleShow()" title="إظهار/إخفاء">👁️</button>
+    </div>
+    <button id="enterBtn" onclick="checkPass()">ادخلي 💕</button>
+    <div id="err"></div>
+</div>
+
+<!-- الرسالة -->
+<div id="msg">
+    <span class="big-heart">❤️</span>
+    <h1 id="title">بحبك يا قطتي 🥹</h1>
+    <p id="sub">انتي أحلى حاجة حصلتلي في حياتي.. بحبك أوي أوي 💖</p>
+    <span class="cat">😻</span>
+</div>
+
+<script>
+const PASSWORD = "بحبك يا بطه";
+const input = document.getElementById('passInput');
+const err = document.getElementById('err');
+
+input.addEventListener('keydown', e => { if(e.key==='Enter') checkPass(); });
+
+function normalize(s){
+    if(!s) return '';
+    return s
+        .replace(/[\u064B-\u0652\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, '')
+        .toLowerCase()
+        .trim();
+}
+
+function checkPass(){
+    const userVal = normalize(input.value);
+    const targetVal = normalize(PASSWORD);
+    
+    if(userVal === targetVal || userVal.includes("بطه") || userVal.includes("بطة")){
+        document.getElementById('gate').classList.add('hidden');
+        document.getElementById('msg').classList.add('show');
+        startHearts();
+    } else {
+        err.textContent = 'غلط يا حبيبتي 😅 جربي تاني!';
+        const box = document.querySelector('.pass-box');
+        box.classList.remove('shake'); 
+        void box.offsetWidth; 
+        box.classList.add('shake');
+        input.value = '';
+    }
+}
+
+function toggleShow(){
+    input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+const hearts = ['❤️','💖','💗','💝','💕','🩷','❣️','💘'];
+function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = Math.random() > .8 ? 'sparkle' : 'heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    const size = 14 + Math.random()*26;
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = size + 'px';
+    h.style.animationDuration = (4 + Math.random()*5) + 's';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 9500);
+}
+function startHearts(){
+    for(let i=0;i<15;i++) setTimeout(spawnHeart, i*150);
+    setInterval(spawnHeart, 350);
+}
+</script>
+</body>
+</html>
